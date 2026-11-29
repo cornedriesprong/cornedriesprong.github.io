@@ -39,19 +39,19 @@ The standalone app communicates with other MIDI-enabled apps via CoreMIDI virtua
 This manual uses various terms specific to sequencers and cykle, which will be established below:
 
 - **step**  
-   A _step_ is the atomic unit of a sequence. A step can have a binary (on/off) value or some other musically meaningful value (for instance, a pitch class such A#, or a beat division such as 1/4, i.e., a quarter note).
+  A _step_ is the atomic unit of a sequence. A step can have a binary (on/off) value or some other musically meaningful value (for instance, a pitch class such A#, or a beat division such as 1/4, i.e., a quarter note).
 
 - **sequence**  
-   A _sequence_ is a sequentially ordered list of steps. There are various types of sequences (such as _pulse_, _pitch_ and _velocity_), each of which will be described in more detail shortly.
+  A _sequence_ is a sequentially ordered list of steps. There are various types of sequences (such as _pulse_, _pitch_ and _velocity_), each of which will be described in more detail shortly.
 
 - **channel**  
-   A _channel_ holds one or more sequences, which together produce a repeating musical phrase. Channels can play back simultaneously, similar to the independent channels of audio on a mixing console, and every channel can route its MIDI output to a different destination and/or channel.
+  A _channel_ holds one or more sequences, which together produce a repeating musical phrase. Channels can play back simultaneously, similar to the independent channels of audio on a mixing console, and every channel can route its MIDI output to a different destination and/or channel.
 
 - **snapshot**  
-   A _snapshot_ is the saved state of a sequence. Snapshots can be accessed via the snapshot menu and can be used create and switch between different variations on a pattern. They are labeled with the alphabetic letters **A** to **H**.
+  A _snapshot_ is the saved state of a sequence. Snapshots can be accessed via the snapshot menu and can be used create and switch between different variations on a pattern. They are labeled with the alphabetic letters **A** to **H**.
 
 - **pattern**  
-   A _pattern_ contains one or more snapshots and/or channels, and specifies the musical metadata such as tempo, swing, scale and key. Note that in the AUv3 version of cykle, a pattern can contain only a single channel, since any number instances of the plugin can be loaded.
+  A _pattern_ contains one or more snapshots and/or channels, and specifies the musical metadata such as tempo, swing, scale and key. Note that in the AUv3 version of cykle, a pattern can contain only a single channel, since any number instances of the plugin can be loaded.
 
 To summarize: a _pattern_ contains _snapshots_, which contain _channels_, which contain _sequences_, which contain _steps_.
 
@@ -70,52 +70,52 @@ Tapping the **+** icon in the top right of the screen opens the _add sequence_ m
 <img src="../../assets/cykle/sequence_menu.png" alt="cykle's sequence menu" width="600"/>
 
 - **pulse**  
-   the pulse sequence determines whether a step will play or not, using a row of on/off steps like a Roland X0X-style drum machine. By default, it emits the root note of the selected scale. To select other pitches, combine it with the pitch sequence.
+  the pulse sequence determines whether a step will play or not, using a row of on/off steps like a Roland X0X-style drum machine. By default, it emits the root note of the selected scale. To select other pitches, combine it with the pitch sequence.
 
 - **rest**  
-   The rest sequence is effectively the inverse of the pitch sequence; an active step mutes the events that would otherwise play on that step. Use the rest sequence in combination with the pulse sequence to generate more complex pulse patterns.
+  The rest sequence is effectively the inverse of the pitch sequence; an active step mutes the events that would otherwise play on that step. Use the rest sequence in combination with the pulse sequence to generate more complex pulse patterns.
 
 - **offset**  
-   The offset sequence moves a step ahead in time by a small increment, allowing for swing or more complex timing variations.
+  The offset sequence moves a step ahead in time by a small increment, allowing for swing or more complex timing variations.
 
 - **length**  
-   The length sequence sets the duration of a step within a 1/16th to a whole note range. Varying step lengths for yields more varied rhythmic patterns.
+  The length sequence sets the duration of a step within a 1/16th to a whole note range. Varying step lengths for yields more varied rhythmic patterns.
 
 - **velocity**  
-   The velocity sequence sets a step's loudness, yielding more dynamic sounding patterns. If no velocity is given, all MIDI notes default to a velocity of 100.
+  The velocity sequence sets a step's loudness, yielding more dynamic sounding patterns. If no velocity is given, all MIDI notes default to a velocity of 100.
 
 - **chance**  
-   The chance sequence introduces randomness into a pattern, specifying the probability that notes will play on a step in a range from 20% to 100%.
+  The chance sequence introduces randomness into a pattern, specifying the probability that notes will play on a step in a range from 20% to 100%.
 
 - **pitch**  
-   The pitch sequence sets pitch class per step, corresponding to the pitches in the selected key and scale (e.g., C major). It allows multiselection for polyphony. Steps cannot be empty; use pulse or rest sequences to add rests.
+  The pitch sequence sets pitch class per step, corresponding to the pitches in the selected key and scale (e.g., C major). It allows multiselection for polyphony. Steps cannot be empty; use pulse or rest sequences to add rests.
 
 - **accent**  
-   Accented steps play louder (at a velocity of 120, by default) than non-accented steps. Accented steps override the velocity sequence value.
+  Accented steps play louder (at a velocity of 120, by default) than non-accented steps. Accented steps override the velocity sequence value.
 
 - **gate**  
-   The gate sequence sets the duration of the events on a step in a range between 1/16 and 1 whole note. Note that this is independent from step length (i.e., longer notes can overlap).
+  The gate sequence sets the duration of the events on a step in a range between 1/16 and 1 whole note. Note that this is independent from step length (i.e., longer notes can overlap).
 
 - **accidental**  
-   The accidental sequence sharpens (♯) or flattens (♭) a selected step's note, adding chromaticism to the sequence.
+  The accidental sequence sharpens (♯) or flattens (♭) a selected step's note, adding chromaticism to the sequence.
 
 - **transpose**  
-   The transpose sequence transposes MIDI notes on a step by degrees in the selected scale.
+  The transpose sequence transposes MIDI notes on a step by degrees in the selected scale.
 
 - **invert**  
-   The invert sequence inverts chords on a step, transposing notes up starting from the lowest note or down starting from the highest note. Single notes are transposed by one or more octaves.
+  The invert sequence inverts chords on a step, transposing notes up starting from the lowest note or down starting from the highest note. Single notes are transposed by one or more octaves.
 
 - **octave**  
-   The octave sequence transposes note pitches up or down by one or more octaves. Like the _pitch_ sequence, it allows multiselection, doubling pitches across octaves.
+  The octave sequence transposes note pitches up or down by one or more octaves. Like the _pitch_ sequence, it allows multiselection, doubling pitches across octaves.
 
 - **ratchet**  
-   The ratchet sequence divides a step into equidistant pulses, creating note rolls in a musical subdivision of the main pulse. This adds rhythmic variety as used extensively in the Berlin School of electronic music (e.g., Tangerine Dream).
+  The ratchet sequence divides a step into equidistant pulses, creating note rolls in a musical subdivision of the main pulse. This adds rhythmic variety as used extensively in the Berlin School of electronic music (e.g., Tangerine Dream).
 
 - **control**  
-   The control sequence sends a MIDI CC (Continuous Control) message to a configurable destination number, typically controlling synthesizer parameters like filter cutoff, resonance, and envelope settings. Tap the control destination number (e.g., 74 - Brightness) to select the output address. Channels can contain multiple control sequences for simultaneous parameter control.
+  The control sequence sends a MIDI CC (Continuous Control) message to a configurable destination number, typically controlling synthesizer parameters like filter cutoff, resonance, and envelope settings. Tap the control destination number (e.g., 74 - Brightness) to select the output address. Channels can contain multiple control sequences for simultaneous parameter control.
 
 - **pitch bend**  
-   The pitch bend sequence sends a MIDI pitch bend message, altering MIDI note pitches by sub-semitone intervals. The exact alteration depends on the receiving MIDI device's implementation.
+  The pitch bend sequence sends a MIDI pitch bend message, altering MIDI note pitches by sub-semitone intervals. The exact alteration depends on the receiving MIDI device's implementation.
 
 ## Pattern transformations
 
@@ -124,46 +124,46 @@ Patterns can be instantly **transformed** by various actions, creating subtle or
 <img src="../../assets/cykle/pattern_transformations.png" alt="cykle's pattern transformation options" width="700" />
 
 - **on/off**  
-   Turns the sequence on or off.
+  Turns the sequence on or off.
 
 - **clock division**  
-   Divides clock pulses on the specified cell, meaning every step of the sequence plays two or more times.
+  Divides clock pulses on the specified cell, meaning every step of the sequence plays two or more times.
 
 - **playback mode**
   Sets the way in which the sequence will play back. The available modes are: forward, backward, random, and jump.
 
 - **clear**  
-   Deletes all steps in the sequence.
+  Deletes all steps in the sequence.
 
 - **add**  
   Appends a step to the sequence; sequence length can also be changed by dragging the resizing indicator to the right of the sequence grid.
 
 - **remove**  
-   Removes the last step from the sequence.
+  Removes the last step from the sequence.
 
 - **randomize**  
   Randomizes the sequence; for binary sequences, it produces a [Euclidean pattern](http://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf), yielding more musically interesting results than pure randomness.
 
 - **mutate**  
-   Randomly changes one value in the pattern, introducing gradual change without altering the entire pattern.
+  Randomly changes one value in the pattern, introducing gradual change without altering the entire pattern.
 
 - **shift left/right**  
   Shifts (or rotates) the sequence along its horizontal axis.
 
 - **shift up/down**  
-   Shifts or rotates the sequence along its vertical axis.
+  Shifts or rotates the sequence along its vertical axis.
 
 - **reverse**  
-   Reverses the pattern.
+  Reverses the pattern.
 
 - **invert**  
-   Inverts the pattern; for binary patterns, active steps become inactive and vice versa. For scalar patterns, values are mirrored along the vertical axis.
+  Inverts the pattern; for binary patterns, active steps become inactive and vice versa. For scalar patterns, values are mirrored along the vertical axis.
 
 - **multiply**  
-   Doubles the pattern by duplicating existing steps.
+  Doubles the pattern by duplicating existing steps.
 
 - **bisect**  
-   Bisects the pattern by removing the latter half of the steps.
+  Bisects the pattern by removing the latter half of the steps.
 
 ## Pattern menu
 
@@ -191,7 +191,15 @@ At the bottom of the main view is the channel view, where you can add and remove
 
 Swipe up on the channel view to reveal the channel configuration panel. Here, you can enable/disable the selected channel and choose its MIDI destination and output channel.
 
-### MIDI input mode
+## MIDI input
+
+cykle supports MIDI input in two ways:
+
+### 1. Snapshot switching
+
+You can switch snapshots by sending MIDI program changes (1-8) or MIDI pitches 1-8 to cykle's MIDI input.
+
+### 2. MIDI note input mode
 
 Here, you can select the MIDI input mode. cykle can react to MIDI input by adjusting the pitches in the pattern to MIDI pitches sent to its input. Here you can choose between two input modes: 1) _Arp_ mode arpeggiates over the played notes, while _Chord_ mode plays them simultaneously, as a chord.
 

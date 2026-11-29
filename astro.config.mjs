@@ -5,6 +5,7 @@ import remarkCollapse from "remark-collapse";
 import sitemap from "@astrojs/sitemap";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import { unified } from "@astrojs/markdown-remark";
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,17 +21,19 @@ export default defineConfig({
     "/posts/sample-accurate-midi-timing": "/notes/sample-accurate-midi-timing",
   },
   markdown: {
-    remarkPlugins: [
-      remarkMath,
-      remarkToc,
-      [
-        remarkCollapse,
-        {
-          test: "Table of contents",
-        },
+    processor: unified({
+      remarkPlugins: [
+        remarkMath,
+        remarkToc,
+        [
+          remarkCollapse,
+          {
+            test: "Table of contents",
+          },
+        ],
       ],
-    ],
-    rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex],
+    }),
     shikiConfig: {
       theme: "one-dark-pro",
       wrap: true,

@@ -21,7 +21,7 @@ import appstore_dark from "../../assets/appstore_dark.svg";
         <p>
           <b>polybeat</b> is an advanced and highly flexible{" "}
           <b>drum and percussion sequencer</b> for iOS, iPadOS and Mac
-          (Catalyst) capable of generating complex and intricate polyrhythmic
+          (universal) capable of generating complex and intricate polyrhythmic
           and polymetric drum patterns.
         </p>
       </div>
@@ -33,23 +33,31 @@ import appstore_dark from "../../assets/appstore_dark.svg";
           <img
             src={appstore_light.src}
             class="my-8 w-[200px]"
-            alt="Download cykle on the Apple App Store"
+            alt="Download polybeat on the Apple App Store"
             id="app-store-light"
           />
           <img
             src={appstore_dark.src}
             class="my-8 w-[200px]"
-            alt="Download cykle on the Apple App Store"
+            alt="Download polybeat on the Apple App Store"
             id="app-store-dark"
           />
         </a>
       </center>
+      <div class="flex flex-wrap items-center justify-center gap-y-2">
+        <a
+          href="/polybeat/manual"
+          class="underline decoration-dashed underline-offset-4 hover:text-skin-accent"
+        >
+          manual
+        </a>
+      </div>
       <center>
         <iframe
           height="500"
           class="mt-12 mb-8 w-[350px] rounded-xl sm:w-[700px]"
           src="https://www.youtube.com/embed/fk_44VAfXGQ"
-          title="YouTube video player"
+          title="polybeat"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         ></iframe>
@@ -163,6 +171,19 @@ import appstore_dark from "../../assets/appstore_dark.svg";
           4.8-star average rating on the App Store <strong>★★★★★</strong>
         </li>
         <li>
+          works as an <strong>Audio Unit (AUv3)</strong> MIDI plugin
+          <sup id="fnref-auv3">
+            <a
+              href="#fn-auv3"
+              class="hover:text-skin-accent"
+              aria-label="footnote 1"
+            >
+              1
+            </a>
+          </sup>{" "}
+          or as a standalone (CoreMIDI) app
+        </li>
+        <li>
           independently configurable <strong>sequence length</strong> per drum
           voice (1-32 steps)
         </li>
@@ -244,6 +265,17 @@ import appstore_dark from "../../assets/appstore_dark.svg";
           the roadmap
         </li>
       </ul>
+      <p id="fn-auv3" class="pt-4 text-sm opacity-75">
+        <sup>1</sup> AUv3 midi plugins are supported by Logic Pro and Reaper on
+        MacOS, and by practically all DAWs on iOS except GarageBand.{" "}
+        <a
+          href="#fnref-auv3"
+          class="hover:text-skin-accent"
+          aria-label="back to text"
+        >
+          ↩
+        </a>
+      </p>
       <br />
     </section>
     <Footer />

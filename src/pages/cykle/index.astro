@@ -20,7 +20,7 @@ import appstore_dark from "../../assets/appstore_dark.svg";
         />
         <p>
           <b>cykle</b> is an inventive, semi-generative{" "}
-          <b>melodic step sequencer</b> for iOS, iPadOS and Mac (Catalyst).
+          <b>melodic step sequencer</b> for iOS, iPadOS and Mac (universal).
           cykle abstracts every musical parameter into its own sequence using
           decoupled sequencer lanes, producing complex and musically engaging
           patterns from the interactions between simple elements.
@@ -47,14 +47,21 @@ import appstore_dark from "../../assets/appstore_dark.svg";
           </a>
         </div>
       </center>
+      <div class="flex flex-wrap items-center justify-center gap-y-2">
+        <a
+          href="/cykle/manual"
+          class="underline decoration-dashed underline-offset-4 hover:text-skin-accent"
+        >
+          manual
+        </a>
+      </div>
       <center>
         <iframe
-          title="vimeo-player"
-          class="mt-12 mb-8 rounded-xl"
-          src="https://player.vimeo.com/video/361416795?h=c3db7529e9"
-          width="320"
-          height="691.5"
-          frameborder="0"
+          height="500"
+          class="mt-12 mb-8 w-[350px] rounded-xl sm:w-[700px]"
+          src="https://www.youtube.com/embed/um_33b1Wf2Y"
+          title="cykle ❤️ digitone"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         ></iframe>
       </center>
@@ -108,15 +115,6 @@ import appstore_dark from "../../assets/appstore_dark.svg";
         </li>
         <li>
           <a
-            href="https://www.youtube.com/watch?v=I7dtnb2wVRo"
-            target="_blank"
-            class="underline decoration-dashed underline-offset-4 hover:text-skin-accent"
-          >
-            Apparillo &amp; Cykle
-          </a>
-        </li>
-        <li>
-          <a
             href="https://www.youtube.com/watch?v=hnc3TX1r14g"
             target="_blank"
             class="underline decoration-dashed underline-offset-4 hover:text-skin-accent"
@@ -132,24 +130,6 @@ import appstore_dark from "../../assets/appstore_dark.svg";
           >
             CYKLE - Advanced Midi Sequencer - Playing Hardware in AUM - Live
             iPad Demo
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://www.youtube.com/watch?v=hnc3TX1r14g"
-            target="_blank"
-            class="underline decoration-dashed underline-offset-4 hover:text-skin-accent"
-          >
-            Apps4idevices - cykle: an overview
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://www.youtube.com/watch?v=itoyGLelmaM"
-            target="_blank"
-            class="underline decoration-dashed underline-offset-4 hover:text-skin-accent"
-          >
-            Apps4idevices - Cykle v1.0.1
           </a>
         </li>
         <li>
@@ -307,7 +287,7 @@ import appstore_dark from "../../assets/appstore_dark.svg";
       <p class="pt-8 pb-4 text-3xl font-bold">Features</p>
       <ul class="list-disc">
         <li>
-          average <strong>4.9-star rating</strong> on the App Store{" "}
+          average <strong>4.6-star rating</strong> on the App Store{" "}
           <strong>★★★★★</strong>
         </li>
         <li>
@@ -320,8 +300,17 @@ import appstore_dark from "../../assets/appstore_dark.svg";
           mode
         </li>
         <li>
-          works as an <strong>Audio Unit</strong> (<em>AUv3</em>) MIDI plugin or
-          as a <strong>standalone</strong> (<em>CoreMIDI</em>) app
+          works as an <strong>Audio Unit (AUv3)</strong> MIDI plugin
+          <sup id="fnref-auv3">
+            <a
+              href="#fn-auv3"
+              class="hover:text-skin-accent"
+              aria-label="footnote 1"
+            >
+              1
+            </a>
+          </sup>{" "}
+          or as a standalone (CoreMIDI) app
         </li>
         <li>
           <strong>sample-accurate</strong> sequencing engine
@@ -334,6 +323,9 @@ import appstore_dark from "../../assets/appstore_dark.svg";
         </li>
         <li>
           <strong>song mode</strong> / pattern chaining
+        </li>
+        <li>
+          infinite <strong>undo / redo</strong>
         </li>
         <li>
           pitch playable by <strong>MIDI note input</strong> (arp and chord
@@ -431,6 +423,17 @@ import appstore_dark from "../../assets/appstore_dark.svg";
         <li>no third-party behavioural tracking tools</li>
         <li>ongoing development and support</li>
       </ul>
+      <p id="fn-auv3" class="pt-4 text-sm opacity-75">
+        <sup>1</sup> AUv3 midi plugins are supported by Logic Pro and Reaper on
+        MacOS, and by practically all DAWs on iOS except GarageBand.{" "}
+        <a
+          href="#fnref-auv3"
+          class="hover:text-skin-accent"
+          aria-label="back to text"
+        >
+          ↩
+        </a>
+      </p>
     </section>
     <br />
     <section id="faq">
@@ -477,9 +480,8 @@ import appstore_dark from "../../assets/appstore_dark.svg";
         <p>
           <strong>are the snapshots MIDI controllable?</strong>
           <br />
-          yes, you can switch snapshots by sending MIDI program changes (
-          <em>bank select</em> 1-8) or MIDI pitches 1-8 to cykle&#39;s MIDI
-          input.
+          yes, you can switch snapshots by sending MIDI program changes (1-8) or
+          MIDI pitches 1-8 to cykle&#39;s MIDI input.
         </p>
       </div>
       <div class="pt-4">
