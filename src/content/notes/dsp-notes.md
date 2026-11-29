@@ -80,6 +80,8 @@ description: Study notes while learning about digital signal processing
 - **complex numbers** have _real_ and _imaginary_ part: $z = a + bi$ where $a$ is the real part and $bi$ is the imaginary part
 - complex numbers can have either a real of imaginary part of 0
 
+<div data-complex-plane></div>
+
 ### Complex number arithmetic
 
 we can perform arithmetic with complex numbers like so:

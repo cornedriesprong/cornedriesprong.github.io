@@ -66,3 +66,9 @@ const ogUrl = new URL(ogImage ? ogImage : `${title}.png`, Astro.url.origin)
     @apply my-8;
   }
 </style>
+
+<script>
+  if (document.querySelector("[data-complex-plane]")) {
+    import("../scripts/complex-plane");
+  }
+</script>
