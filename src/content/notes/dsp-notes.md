@@ -27,6 +27,8 @@ description: Study notes while learning about digital signal processing
 - **angular frequency** (radians per second) is denoted as $\omega$ (omega), such that:
   $$θ = ωt + φ$$
   (where $θ$ is phase/angle, $ω$ is (angular) frequency, $t$ is time and $φ$ is phase offset.
+- one **radian** is the angle spanned by an arc whose length equals the radius of the unit circle (usually expressed as a ratio of $\pi$)
+- $\pi$ (≈ 3.14) radians spans half a circle, $2\pi$ radians a full circle
 - lowercase letters are used for the _**time domain**_ and uppercase for the _**frequency domain**_ (except with frequency ($f$) and period ($T$))
 - we can write the formula for **sinusoidal signals** as:
   $$x[n] = Acos\left(\omega 0 + \phi\right)$$
@@ -66,10 +68,10 @@ description: Study notes while learning about digital signal processing
 
 - **complex numbers** are useful for representing signals
   - any signal can be **broken down into sinusoids**
-  - when we perform a **Fourier transform**, each frequency (e.g., sinusoidal component) can be represented by a complex number with a magnitude (real part) and a phase (imaginary number)
-    - magnitude ($r$) = distance from origin (0,0) (i.e.: the _hypotenuse_ of a triangle)
+  - when we perform a **[Fourier transform](#the-fourier-transform)**, each frequency (e.g., sinusoidal component) can be represented by a complex number with a magnitude (real part) and a phase (imaginary part)
+    - magnitude ($r$) = distance from the origin (0, 0) (i.e.: the _hypotenuse_ of a triangle)
     - angle from the real positive axis ($\theta$)
-    - this called _**polar form**_ (geometric) ($z = r\angle\theta$)
+    - this is called _**polar form**_ (geometric) ($z = r\angle\theta$)
     - in polar form, $r$ can be calculated using the Pythagorean theorem $r=\sqrt{ a^2 + b^2}$
 - numbers that give a **negative** result when squared, i.e.: $x^2 = -1$
 - _real_ vs _**imaginary**_ numbers
@@ -96,7 +98,7 @@ we can perform arithmetic with complex numbers like so:
 - a **transform** is a tool to translate between representations, e.g.: from Cartesian (grid-based) to polar (rotation-based) coordinates:
   - **rotation** ($r$): $\arctan(y/x)$ or
   - **length** ($\theta$): $\sqrt{(x^2+y^2)}$
-- the **Fourier transform** is a transform to translate between _frequency domain representation_ (a list of phasors) to a _time based representation_ (a list of samples)
+- the **[Fourier transform](#the-fourier-transform)** is a transform to translate between _frequency domain representation_ (a list of phasors) to a _time based representation_ (a list of samples)
 - the **Discrete Fourier Transform** always produces a set of phasors which are harmonically related
 
 ## The dot product
@@ -129,17 +131,17 @@ we can perform arithmetic with complex numbers like so:
 
 The following building blocks are important in many DSP operations:
 
-- **n-sample delay** (delays a signal by _n_ samples): `y[n] = x[n-N]`
+- **N-sample delay** (delays a signal by _N_ samples): $y[n] = x[n-N]$ (or in the z-domain $H(z) = z^{-N}$)
 - **multiplier** (multiplies a signal by a **coefficient**): `y[n] = x[n]*N`
-- **adder** (adds two signals together): `y[n] = p[n] + q[n]` )si
+- **adder** (adds two signals together): `y[n] = p[n] + q[n]` )
 
 ## Filters
 
-> "Since each frequency is really a sine wave, all the filter does is make the amplitudes for certain sine waves become larger or smaller — but only if the sine waves with these frequencies are already present in the signal."
+> Since each frequency is really a sine wave, all the filter does is make the amplitudes for certain sine waves become larger or smaller — but only if the sine waves with these frequencies are already present in the signal.
 
-> "The amount of time smearing is equal to the maximum delay in the signal path"
+> The amount of time smearing is equal to the maximum delay in the signal path
 
-> "Delay elements create phase shifts in the signal"
+> Delay elements create phase shifts in the signal
 
 ### Frequency response
 
@@ -249,6 +251,8 @@ There are generally two types of reverb:
   - **feedforward**: signal doesn’t flow back into input (no loop)
   - single echo or comb filter
 - **multitap** delay has multiple read heads
+
+> Speed is the derivative of a position over time
 
 ## Reading list
 
